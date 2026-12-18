@@ -27,6 +27,23 @@ Example ("Fees or interest", closed with explanation):
 > received a bill for {$54.00}, the description was listed as fee. I contacted comenity and could not get an
 > answer to what the fee was, I was not allowed to dispute it. […]
 
+## Retrieval
+Training complaints (3,679) are embedded with `BAAI/bge-small-en-v1.5` on CPU and stored in a FAISS `IndexFlatIP`
+on normalized vectors (= cosine similarity). `search_similar(text, k)` in [src/retrieval.py](src/retrieval.py)
+returns the k nearest past complaints with issue, company response and score.
+
+| Validation (307 complaints) | Value |
+|---|---|
+| precision@5 | **0.517** (chance: 0.175) |
+| precision@1 | 0.551 |
+| majority vote of 5 neighbours (as a classifier) | 0.612 accuracy |
+| embed + search time | 76 ms per complaint (CPU) |
+
+Reading results by hand showed many "mismatched" neighbours are about the same problem under an overlapping label
+(e.g. late payments filed as "Problem when making payments" vs "Incorrect information on your report"), and that
+the company name strongly influences which neighbours are returned. Test-set precision@5 is reported with the final
+results.
+
 ## Decisions
 | Decision | Why |
 |---|---|
@@ -34,3 +51,7 @@ Example ("Fees or interest", closed with explanation):
 | Cap top issue at 30%, rest proportional (seed 42) | Plan's cap; keeps realistic class frequencies |
 | Drop narratives < 20 words and exact duplicate texts | Too short to classify; duplicates would leak between train and test |
 | Split by whole dates (test ≈ newest 20%, val ≈ newest 300 of the rest) | Mimics production (predicting future complaints); no single day is shared by two splits |
+| Unwrap `b'...'` bytes-literal narratives (1% of rows) | Raw-data format bug; would feed junk characters to the models |
+| No BGE query prefix | Complaint-to-complaint search is symmetric |
+| Accept 512-token truncation (12.5% of complaints) | Problem is usually stated early; revisit if long complaints retrieve badly |
+| Retrieval checked on validation; test only for final results | Anything changed because of a test score would be tuning on test |

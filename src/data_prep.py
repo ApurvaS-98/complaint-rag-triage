@@ -77,6 +77,15 @@ def load_filtered() -> pd.DataFrame:
 # ----------------------------- 2. light cleaning -----------------------------
 def clean(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
+    # ~1% of narratives were stored as Python bytes literals: b'...' with literal "\n" text.
+    # Remove the b'/b" wrapper and turn literal \n, \r, \t into spaces. The closing quote is sometimes
+    # missing (redaction replaced the end with XXXX), so strip it only when present.
+    wrapped = df["narrative"].str.match(r"""^b['"]""")
+    df.loc[wrapped, "narrative"] = (
+        df.loc[wrapped, "narrative"].str[2:].str.replace(r"""['"]\s*$""", "", regex=True)
+    )
+    df["narrative"] = df["narrative"].str.replace(r"\\[nrt]", " ", regex=True)
+    print(f"  {int(wrapped.sum()):>8,} narratives unwrapped from b'...' bytes literals")
     # Collapse runs of whitespace/newlines into single spaces. "XXXX" redactions are left as they are.
     df["narrative"] = df["narrative"].str.replace(r"\s+", " ", regex=True).str.strip()
     df["date_received"] = pd.to_datetime(df["date_received"])
