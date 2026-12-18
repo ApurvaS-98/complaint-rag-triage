@@ -1,0 +1,24 @@
+# CPU-only PyTorch (embeddings run on CPU; the GPU is kept for Ollama)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
+
+# Data
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+
+# Baseline model
+scikit-learn==1.10.0
+
+# Retrieval
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+
+# Local LLM client (the Ollama app itself is installed separately)
+ollama==0.6.5
+
+# Plots, progress bars, notebooks
+matplotlib==3.11.2
+tqdm==4.70.2
+jupyter==1.1.1
+ipykernel==7.4.0
