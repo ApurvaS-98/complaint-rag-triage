@@ -21,8 +21,11 @@ same held-out test set: TF-IDF + logistic regression, zero-shot LLM, and RAG LLM
 ## Environment
 - Windows 11, Python 3.12 virtual env at `.venv/` (activate: `.venv\Scripts\activate`)
 - Embeddings: `BAAI/bge-small-en-v1.5` on CPU (sentence-transformers); vectors in FAISS `IndexFlatIP` on normalized vectors
-- LLM: Ollama locally on a GTX 1070 (8 GB). `qwen3:4b` while building, `qwen3:8b` for final results.
-  `num_ctx` = 8192, thinking mode off, temperature 0.
+- LLM: Ollama locally on a GTX 1070 (8 GB). `qwen3:4b-instruct` while building, `qwen3:8b` for final results.
+  `num_ctx` = 8192, temperature 0. Thinking off: pass `think=False` for `qwen3:8b`. Do NOT use plain `qwen3:4b`:
+  it is the thinking-only 2507 model and `think=False` only hides its reasoning (it still generates it).
+- Model files live outside the repo: Ollama in `E:\Models\ollama` (`OLLAMA_MODELS`), Hugging Face in
+  `E:\Models\huggingface` (`HF_HOME`). Both are set as Windows user environment variables.
 
 ## Rules (non-negotiable)
 - Never use the test set for tuning prompts, k or thresholds; tune on the validation slice only.
