@@ -1,0 +1,9 @@
+issue,rows_before_sampling,sample,train,val,test,sample_share
+"Advertising and marketing, including promotional offers",1994,316,225,23,68,0.063
+Closing your account,3027,479,369,19,91,0.096
+Fees or interest,4437,703,525,40,138,0.141
+Getting a credit card,3687,584,450,40,94,0.117
+Incorrect information on your report,2068,327,267,12,48,0.065
+"Other features, terms, or problems",4808,761,553,37,171,0.152
+Problem when making payments,2087,330,239,25,66,0.066
+Problem with a purchase shown on your statement,12393,1500,1051,111,338,0.3
