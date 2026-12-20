@@ -1,0 +1,15 @@
+{
+  "approach": "zero_shot",
+  "model": "qwen3:4b-instruct",
+  "split": "train",
+  "n": 20,
+  "accuracy": 0.25,
+  "macro_f1": 0.2857,
+  "invalid_rate": 0.45,
+  "median_sec_per_complaint": 0.779,
+  "minutes_per_1k_complaints": 13.06,
+  "mean_prompt_tokens": 589.8,
+  "mean_output_tokens": 17.6,
+  "max_prompt_tokens": 1381,
+  "context_overflows": 0
+}

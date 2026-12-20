@@ -1,0 +1,12 @@
+You route credit card complaints to the right team.
+
+What each issue covers:
+{issue_descriptions}
+
+Complaint:
+"""
+{narrative}
+"""
+
+Which ONE issue best fits this complaint? Reply with one line from this list, copied exactly, with nothing before or after it:
+{issue_names}

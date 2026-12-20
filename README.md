@@ -44,6 +44,21 @@ Reading results by hand showed many "mismatched" neighbours are about the same p
 the company name strongly influences which neighbours are returned. Test-set precision@5 is reported with the final
 results.
 
+## Baselines (validation, 307 complaints)
+| Approach | Accuracy | Macro-F1 | Invalid | Median sec / complaint | Minutes / 1K |
+|---|---|---|---|---|---|
+| TF-IDF + logistic regression | **71.7%** | **0.644** | 0% | 0.0003 | 0.01 |
+| Zero-shot `qwen3:4b-instruct` (local) | 68.1% | 0.612 | 0.7% | 0.64 | 12.5 |
+| Zero-shot `qwen3:8b` (local) | 61.6% | 0.606 | 0% | 1.03 | 18.8 |
+
+- The zero-shot prompt ([prompts/zero_shot.txt](prompts/zero_shot.txt)) lists issue descriptions built from the CFPB's
+  sub-issues. It was checked on 20 training complaints only. The first version made the model copy descriptions into its
+  answer (45% invalid), so the answer list was separated out (0% invalid).
+- Both LLMs over-predict "Incorrect information on your report" (34–37 predictions vs 12 true), and `qwen3:8b` defaults
+  to the catch-all "Other features, terms, or problems" for many purchase disputes. These are labeling conventions that
+  issue names alone don't convey, which is what retrieved examples are meant to supply.
+- Final test-set numbers are reported with the full results.
+
 ## Decisions
 | Decision | Why |
 |---|---|
@@ -55,3 +70,6 @@ results.
 | No BGE query prefix | Complaint-to-complaint search is symmetric |
 | Accept 512-token truncation (12.5% of complaints) | Problem is usually stated early; revisit if long complaints retrieve badly |
 | Retrieval checked on validation; test only for final results | Anything changed because of a test score would be tuning on test |
+| Issue descriptions from CFPB sub-issues (training period) | Grounded definitions; e.g. 72% of "Getting a credit card" complaints are cards opened without consent |
+| Zero-shot prompt fixed after 20 training complaints, then frozen | Fixed the format problem in the prompt, not by loosening the answer check; no further tuning of a baseline |
+| Invalid LLM answers count as wrong | A broken answer is a failure in production too |
