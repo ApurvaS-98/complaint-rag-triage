@@ -59,6 +59,31 @@ results.
   issue names alone don't convey, which is what retrieved examples are meant to supply.
 - Final test-set numbers are reported with the full results.
 
+## RAG: retrieve, route and draft (validation, 307 complaints)
+For each complaint, the 5 most similar training complaints (with their issue and company response) are added to the
+prompt ([prompts/rag.txt](prompts/rag.txt)). One structured-JSON call returns the category, the cited cases, a
+confidence level and a 3–4 sentence acknowledgment with guardrails (no promised refunds or outcomes, no legal
+conclusions, no invented details).
+
+| Approach | Accuracy | Macro-F1 | Invalid | Median sec / complaint | Minutes / 1K |
+|---|---|---|---|---|---|
+| TF-IDF + logistic regression | 71.7% | 0.644 | 0% | 0.0003 | 0.01 |
+| Zero-shot `qwen3:8b` | 61.6% | 0.606 | 0% | 1.03 | 18.8 |
+| 5-neighbour majority vote (no LLM) | 61.2% | – | – | 0.08 | ~1.3 |
+| RAG `qwen3:4b-instruct`, k=5 | 69.1% | 0.607 | 0% | 6.3 | 124 |
+| **RAG `qwen3:8b`, k=5** | **71.7%** | **0.646** | 0% | 9.7 | 161 |
+
+- **k = 5** was chosen on validation (k=3: 66.5%, k=10: 68.4% and 50% slower, with prompts near the context limit).
+- **Retrieval reverses the model ranking.** Zero-shot, `qwen3:8b` sent 35 of 111 purchase disputes to the catch-all
+  issue; with retrieved examples, 3. It goes from 9 points behind the 4B model to 2.6 ahead.
+- When the LLM disagrees with the neighbours' majority vote, it is right 55% of the time and the vote 17% (8B).
+- **Field order matters with Ollama's structured output.** Ollama sorts schema fields alphabetically, so a field named
+  `issue` was generated *after* the reply. Renaming fields so the category comes first removed all invalid outputs
+  (4.2% → 0%) and added ~2 points of accuracy.
+- Self-reported confidence is not useful for routing: "high" in 94% of answers, which are right 73% of the time.
+- On routing alone, RAG ties TF-IDF on validation at ~16,000× the compute; its added value is the drafted reply.
+  Final test-set numbers are reported with the full results.
+
 ## Decisions
 | Decision | Why |
 |---|---|
@@ -73,3 +98,6 @@ results.
 | Issue descriptions from CFPB sub-issues (training period) | Grounded definitions; e.g. 72% of "Getting a credit card" complaints are cards opened without consent |
 | Zero-shot prompt fixed after 20 training complaints, then frozen | Fixed the format problem in the prompt, not by loosening the answer check; no further tuning of a baseline |
 | Invalid LLM answers count as wrong | A broken answer is a failure in production too |
+| RAG: k = 5 retrieved complaints | Best validation accuracy and macro-F1; more examples were less similar and slower |
+| Schema field names in alphabetical = generation order | Ollama sorts fields; the category must be decided before the reply |
+| Cited ids restricted to the ids shown (per-call schema enum) | The model otherwise copied the display format ("Case 123") |

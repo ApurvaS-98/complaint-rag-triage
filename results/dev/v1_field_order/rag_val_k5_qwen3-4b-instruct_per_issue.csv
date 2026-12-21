@@ -1,0 +1,9 @@
+,precision,recall,f1,n
+Problem with a purchase shown on your statement,0.896,0.856,0.876,111
+"Other features, terms, or problems",0.458,0.297,0.361,37
+Fees or interest,0.737,0.7,0.718,40
+Getting a credit card,0.65,0.65,0.65,40
+Closing your account,0.583,0.368,0.452,19
+Problem when making payments,0.889,0.64,0.744,25
+Incorrect information on your report,0.273,0.75,0.4,12
+"Advertising and marketing, including promotional offers",0.609,0.609,0.609,23

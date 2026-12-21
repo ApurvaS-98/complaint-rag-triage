@@ -1,0 +1,22 @@
+You work on a bank's credit card complaints team. You route each new complaint to the right issue and draft a short acknowledgment to the consumer.
+
+What each issue covers:
+{issue_descriptions}
+
+Similar past complaints, with the issue each consumer chose and how the company responded (most similar first):
+{cases}
+
+New complaint:
+"""
+{narrative}
+"""
+
+Instructions:
+1. category: choose the ONE issue from the list above that best fits the new complaint, using the definitions and the past complaints. Past complaints are examples, not rules: if they disagree with each other or don't fit, decide from the new complaint itself.
+2. cited_ids: the case ids of the past complaints that supported your choice (only ids shown above).
+3. confidence: "high" if the complaint clearly fits one issue and most similar past complaints agree; "medium" if it fits but the past complaints are mixed; "low" if it is vague, could fit several issues, or the past complaints point elsewhere.
+4. draft_reply: 3-4 sentences to the consumer that acknowledge the specific problem they described and say it is being reviewed by the right team. Rules for the reply:
+   - Do not promise refunds, credits, fee waivers or any outcome.
+   - Do not make legal conclusions (for example, that a law was broken).
+   - Do not invent account details, amounts, dates or names that are not in the complaint.
+   - Use a calm, respectful tone.

@@ -1,0 +1,45 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-small-en-v1.5: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-small-en-v1.5'.
+Retrieving 5 neighbours for 50 complaints ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 3616.16it/s]
+qwen3:8b k=5:   0%|          | 0/50 [00:00<?, ?it/s]qwen3:8b k=5:   2%|2         | 1/50 [00:09<08:04,  9.90s/it]qwen3:8b k=5:   4%|4         | 2/50 [00:19<07:36,  9.50s/it]qwen3:8b k=5:   6%|6         | 3/50 [00:28<07:27,  9.52s/it]qwen3:8b k=5:   8%|8         | 4/50 [00:38<07:29,  9.78s/it]qwen3:8b k=5:  10%|#         | 5/50 [00:49<07:32, 10.06s/it]qwen3:8b k=5:  12%|#2        | 6/50 [00:58<07:05,  9.67s/it]qwen3:8b k=5:  14%|#4        | 7/50 [01:07<06:43,  9.39s/it]qwen3:8b k=5:  16%|#6        | 8/50 [01:13<05:58,  8.54s/it]qwen3:8b k=5:  18%|#8        | 9/50 [01:21<05:42,  8.35s/it]qwen3:8b k=5:  20%|##        | 10/50 [01:30<05:42,  8.56s/it]qwen3:8b k=5:  22%|##2       | 11/50 [01:40<05:45,  8.86s/it]qwen3:8b k=5:  24%|##4       | 12/50 [01:49<05:45,  9.09s/it]qwen3:8b k=5:  26%|##6       | 13/50 [02:01<05:58,  9.68s/it]qwen3:8b k=5:  28%|##8       | 14/50 [02:10<05:48,  9.69s/it]qwen3:8b k=5:  30%|###       | 15/50 [02:18<05:16,  9.04s/it]qwen3:8b k=5:  32%|###2      | 16/50 [02:27<05:04,  8.97s/it]qwen3:8b k=5:  34%|###4      | 17/50 [02:39<05:33, 10.11s/it]qwen3:8b k=5:  36%|###6      | 18/50 [02:49<05:18,  9.96s/it]qwen3:8b k=5:  38%|###8      | 19/50 [02:59<05:05,  9.87s/it]qwen3:8b k=5:  40%|####      | 20/50 [03:08<04:55,  9.86s/it]qwen3:8b k=5:  42%|####2     | 21/50 [03:17<04:38,  9.59s/it]qwen3:8b k=5:  44%|####4     | 22/50 [03:25<04:12,  9.01s/it]qwen3:8b k=5:  46%|####6     | 23/50 [03:37<04:29,  9.99s/it]qwen3:8b k=5:  48%|####8     | 24/50 [03:49<04:31, 10.43s/it]qwen3:8b k=5:  50%|#####     | 25/50 [04:01<04:32, 10.88s/it]qwen3:8b k=5:  52%|#####2    | 26/50 [04:21<05:29, 13.73s/it]qwen3:8b k=5:  54%|#####4    | 27/50 [04:29<04:37, 12.07s/it]qwen3:8b k=5:  56%|#####6    | 28/50 [04:39<04:08, 11.30s/it]qwen3:8b k=5:  58%|#####8    | 29/50 [04:49<03:53, 11.10s/it]qwen3:8b k=5:  60%|######    | 30/50 [05:00<03:41, 11.05s/it]qwen3:8b k=5:  62%|######2   | 31/50 [05:10<03:20, 10.54s/it]qwen3:8b k=5:  64%|######4   | 32/50 [05:21<03:16, 10.90s/it]qwen3:8b k=5:  66%|######6   | 33/50 [05:31<03:00, 10.62s/it]qwen3:8b k=5:  68%|######8   | 34/50 [05:41<02:44, 10.27s/it]qwen3:8b k=5:  70%|#######   | 35/50 [05:51<02:31, 10.13s/it]qwen3:8b k=5:  72%|#######2  | 36/50 [06:01<02:24, 10.33s/it]qwen3:8b k=5:  74%|#######4  | 37/50 [06:10<02:09,  9.93s/it]qwen3:8b k=5:  76%|#######6  | 38/50 [06:20<01:57,  9.76s/it]qwen3:8b k=5:  78%|#######8  | 39/50 [06:31<01:53, 10.33s/it]qwen3:8b k=5:  80%|########  | 40/50 [06:42<01:43, 10.35s/it]qwen3:8b k=5:  82%|########2 | 41/50 [06:52<01:31, 10.14s/it]qwen3:8b k=5:  84%|########4 | 42/50 [07:00<01:17,  9.66s/it]qwen3:8b k=5:  86%|########6 | 43/50 [07:08<01:04,  9.16s/it]qwen3:8b k=5:  88%|########8 | 44/50 [07:17<00:55,  9.21s/it]qwen3:8b k=5:  90%|######### | 45/50 [07:27<00:46,  9.26s/it]qwen3:8b k=5:  92%|#########2| 46/50 [07:41<00:43, 10.81s/it]qwen3:8b k=5:  94%|#########3| 47/50 [07:53<00:33, 11.15s/it]qwen3:8b k=5:  96%|#########6| 48/50 [08:02<00:21, 10.58s/it]qwen3:8b k=5:  98%|#########8| 49/50 [08:14<00:10, 10.80s/it]qwen3:8b k=5: 100%|##########| 50/50 [08:26<00:00, 11.28s/it]qwen3:8b k=5: 100%|##########| 50/50 [08:26<00:00, 10.13s/it]
+approach                           rag
+model                         qwen3:8b
+split                              val
+k                                    5
+case_words                         250
+n                                   50
+accuracy                          0.68
+macro_f1                        0.5105
+invalid_rate                       0.0
+median_sec_per_complaint        9.6325
+minutes_per_1k_complaints        168.8
+retrieval_precision              0.552
+vote_accuracy                     0.68
+share_pred_equals_vote            0.74
+n_overrides                         13
+llm_right_when_overriding       0.3846
+vote_right_when_overridden      0.3846
+mean_prompt_tokens              2443.2
+max_prompt_tokens                 5683
+mean_output_tokens               123.5
+context_overflows                    0
+share_with_bad_citations           0.0
+conf_high_share                   0.92
+conf_high_accuracy               0.717
+conf_medium_share                 0.08
+conf_medium_accuracy              0.25
+conf_low_share                     0.0
+conf_low_accuracy                 None
+
+Per issue:
+                                                         precision  recall     f1   n
+Problem with a purchase shown on your statement              0.760   0.864  0.809  22
+Other features, terms, or problems                           0.500   0.250  0.333   4
+Fees or interest                                             0.778   0.778  0.778   9
+Getting a credit card                                        0.500   0.600  0.545   5
+Closing your account                                         0.000   0.000  0.000   1
+Problem when making payments                                 0.500   0.200  0.286   5
+Incorrect information on your report                         0.250   0.500  0.333   2
+Advertising and marketing, including promotional offers      1.000   1.000  1.000   2
+
+Saved results/rag_val_n50_k5_qwen3-8b.json, _per_issue.csv, .jsonl
