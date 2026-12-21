@@ -1,0 +1,13 @@
+{
+  "split": "test",
+  "k": 5,
+  "n_queries": 1014,
+  "index_size": 3679,
+  "precision@5": 0.4911,
+  "chance_precision@5": 0.1721,
+  "precision@1": 0.5316,
+  "knn_majority_vote_accuracy@5": 0.5819,
+  "share_with_0_matches": 0.1854,
+  "median_top1_similarity": 0.8756,
+  "ms_per_query_embed_plus_search": 92.4
+}

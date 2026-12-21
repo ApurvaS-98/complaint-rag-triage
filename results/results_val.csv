@@ -1,0 +1,5 @@
+,n,accuracy,macro_f1,invalid_rate,median_sec_per_complaint,minutes_per_1k_complaints,mean_prompt_tokens,mean_output_tokens
+TF-IDF + logistic regression,307.0,0.7166,0.6443,0.0,0.0003,0.01,,
+5-neighbour vote (no LLM),307.0,0.6124,0.5077,0.0,,,,
+Zero-shot qwen3:8b,307.0,0.6156,0.6064,0.0,1.031,18.8,691.1,7.0
+"RAG qwen3:8b, k=5",307.0,0.7166,0.6456,0.0,9.657,161.17,2317.8,119.6

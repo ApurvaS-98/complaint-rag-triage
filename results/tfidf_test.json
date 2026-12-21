@@ -1,0 +1,12 @@
+{
+  "approach": "tfidf_logreg",
+  "split": "test",
+  "n": 1014,
+  "accuracy": 0.6874,
+  "macro_f1": 0.6179,
+  "invalid_rate": 0.0,
+  "median_sec_per_complaint": 0.0003,
+  "minutes_per_1k_complaints": 0.0,
+  "train_seconds": 3.88,
+  "vocabulary_size": 43777
+}

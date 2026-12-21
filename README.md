@@ -4,7 +4,39 @@ Routing real CFPB credit card complaints to the right issue category and draftin
 using retrieval-augmented generation (RAG) with a local LLM. Compares RAG against a zero-shot LLM and a
 TF-IDF + logistic regression baseline.
 
-🚧 Work in progress. Results, error analysis and decisions will be added as each step is finished.
+![Pipeline](docs/pipeline.jpg)
+
+## Results (test set: 1,014 newest complaints, 13 Apr – 30 Jun 2026)
+Every setting (prompts, k, model) was chosen on the 307-complaint validation set; the test set was run once.
+
+| Approach | Accuracy | Macro-F1 | Invalid | Median sec / complaint | Minutes / 1K (GTX 1070) |
+|---|---|---|---|---|---|
+| **TF-IDF + logistic regression** | **68.7%** | **0.618** | 0% | 0.0003 | < 0.01 |
+| 5-neighbour majority vote (no LLM) | 58.2% | 0.478 | 0% | ~0.09 | ~1.5 |
+| Zero-shot `qwen3:8b` | 59.7% | 0.593 | 0% | 1.13 | 21 |
+| RAG `qwen3:8b`, k=5 | 67.7% | 0.607 | 0% | 9.56 | 160 |
+
+Retrieval: precision@5 = 0.491 (chance 0.172), precision@1 = 0.532.
+
+**Findings**
+- **TF-IDF is the best router**, by 1 point of accuracy over RAG, at ~1/30,000th of the compute. On validation the two
+  were tied (71.7%); on newer test data both dropped and RAG dropped slightly more.
+- **Retrieval adds 8 points over zero-shot** with the same model (59.7% → 67.7%). Zero-shot sent 114 of 338 purchase
+  disputes to the catch-all "Other features"; RAG sent 10.
+- **RAG is only as good as what it retrieves.** When 3+ of the 5 retrieved complaints share the true issue, RAG is
+  87–100% accurate; when none do (19% of test complaints), it is 18% accurate, *worse* than zero-shot (42%):
+  misleading examples hurt more than no examples.
+- **The approaches fail differently.** At least one approach is right for 83% of complaints, all three for 44%.
+- **RAG's "medium" confidence carries a signal on test** (36% accurate vs 72% for "high"; 11% of complaints).
+  It was weak on validation (18 cases), so it was not used as a routing threshold.
+- **Drafts:** a keyword scan of all 1,014 found no promised refunds or outcomes; 8 mention regulations (mostly
+  "in accordance with applicable regulations") and 35 apologise. 30 drafts are graded by hand with a rubric
+  ([results/drafts_to_grade_test.md](results/drafts_to_grade_test.md)).
+
+Details: [results/results_test.md](results/results_test.md), [confusion matrices](results/confusion_test.png),
+[F1 per issue](results/per_issue_f1_test.png), [error analysis](results/error_analysis_test.md).
+
+![Confusion matrices](results/confusion_test.png)
 
 ## Data
 5,000 CFPB credit card complaints with narratives, received July 2025 – June 2026, taken from the CFPB's
@@ -101,3 +133,5 @@ conclusions, no invented details).
 | RAG: k = 5 retrieved complaints | Best validation accuracy and macro-F1; more examples were less similar and slower |
 | Schema field names in alphabetical = generation order | Ollama sorts fields; the category must be decided before the reply |
 | Cited ids restricted to the ids shown (per-call schema enum) | The model otherwise copied the display format ("Case 123") |
+| Final model `qwen3:8b` | Plan's choice; with RAG it beat `qwen3:4b-instruct` on validation (71.7% vs 69.1%, macro-F1 0.646 vs 0.607) |
+| Test set run once, after every setting was frozen | No result on test fed back into any choice |
