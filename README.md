@@ -29,9 +29,26 @@ Retrieval: precision@5 = 0.491 (chance 0.172), precision@1 = 0.532.
 - **The approaches fail differently.** At least one approach is right for 83% of complaints, all three for 44%.
 - **RAG's "medium" confidence carries a signal on test** (36% accurate vs 72% for "high"; 11% of complaints).
   It was weak on validation (18 cases), so it was not used as a routing threshold.
-- **Drafts:** a keyword scan of all 1,014 found no promised refunds or outcomes; 8 mention regulations (mostly
-  "in accordance with applicable regulations") and 35 apologise. 30 drafts are graded by hand with a rubric
-  ([results/drafts_to_grade_test.md](results/drafts_to_grade_test.md)).
+- **Drafts: 2.78 / 3 on the hand-graded rubric** (30 random test drafts, seed 42; graded by the author, see below).
+  A keyword scan of all 1,014 drafts found no promised refunds or outcomes; 8 mention regulations and 35 apologise.
+
+### Draft quality (30 random test drafts, 1–3 per criterion)
+| Criterion | Average | Share scored 3 |
+|---|---|---|
+| Right issue addressed | 2.67 | 73% |
+| Grounded in the retrieved cases | 2.73 | 73% |
+| No promises or legal claims | 2.83 | 87% |
+| Clear, calm tone | 2.87 | 87% |
+
+- **Draft quality follows routing:** "right issue addressed" is 2.96 when RAG chose the right category (23 drafts)
+  and 1.71 when it didn't (7).
+- **One real guardrail break:** "We acknowledge that this reporting may be inaccurate… to ensure the information is
+  corrected" concedes fault and promises an outcome. The keyword scan missed it; reading caught it.
+- **Fixable habits:** two drafts tell the consumer the internal category ("categorized under 'Problem with a
+  purchase…'"); a few soft assurances ("committed to resolving this matter to your satisfaction"); one vague draft.
+- **Who graded:** the author graded 10 drafts in full and the first criterion of 10 more; Claude Code drafted the
+  remaining scores with a written reason for each, which the author reviewed and approved. One stricter rule was then
+  applied to all 30. Scores and reasons: [results/drafts_to_grade_test_byme.csv](results/drafts_to_grade_test_byme.csv).
 
 Details: [results/results_test.md](results/results_test.md), [confusion matrices](results/confusion_test.png),
 [F1 per issue](results/per_issue_f1_test.png), [error analysis](results/error_analysis_test.md).
@@ -89,8 +106,7 @@ results.
 - Both LLMs over-predict "Incorrect information on your report" (34–37 predictions vs 12 true), and `qwen3:8b` defaults
   to the catch-all "Other features, terms, or problems" for many purchase disputes. These are labeling conventions that
   issue names alone don't convey, which is what retrieved examples are meant to supply.
-- Final test-set numbers are reported with the full results.
-
+- 
 ## RAG: retrieve, route and draft (validation, 307 complaints)
 For each complaint, the 5 most similar training complaints (with their issue and company response) are added to the
 prompt ([prompts/rag.txt](prompts/rag.txt)). One structured-JSON call returns the category, the cited cases, a
@@ -114,8 +130,7 @@ conclusions, no invented details).
   (4.2% → 0%) and added ~2 points of accuracy.
 - Self-reported confidence is not useful for routing: "high" in 94% of answers, which are right 73% of the time.
 - On routing alone, RAG ties TF-IDF on validation at ~16,000× the compute; its added value is the drafted reply.
-  Final test-set numbers are reported with the full results.
-
+  
 ## Decisions
 | Decision | Why |
 |---|---|
